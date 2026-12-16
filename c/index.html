@@ -139,7 +139,7 @@
 
   b.onclick=function(){
     if(b.disabled||pressed)return;
-    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="RUN";
+    pressed=true;b.disabled=true;if(psel)psel.disabled=true;b.textContent="DUR";
     s.className="";s.textContent="";hideDiag();
     get("/jb",function(st,j){
       if(!j||!j.ok){
@@ -153,7 +153,7 @@
           var tot=k.total||7;
           f.style.width=Math.round((k.step||0)/tot*100)+"%";
           if(k.state==="running"){
-            b.textContent="RUN "+(k.step||0)+"/"+tot;
+            b.textContent="DUR "+(k.step||0)+"/"+tot;
             s.textContent=k.phase||"";
           }else if(k.state==="done"){
             clearInterval(poll);
